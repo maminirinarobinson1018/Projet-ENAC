@@ -1,0 +1,38 @@
+TYPE_CHAMBRE(
+  idTypeChambre PK,
+  nom_type,
+  description,
+  prix
+)
+
+CHAMBRE(
+  idChambre PK,
+  numero,
+  etage,
+  idTypeChambre FK
+)
+
+RESERVATION(
+  idReservation PK,
+  date_reservation,
+  date_depart,
+  date_fin,
+  nombre_pers,
+  idChambre FK
+)
+
+PAIEMENT(
+  idPaiement PK,
+  date_paiement,
+  montant,
+  mode_paiement,
+  statut,
+  idReservation FK
+)
+
+mot de passe mysql:
+
+ALTER USER 'root'@'localhost'
+    -> IDENTIFIED WITH caching_sha2_password
+    -> BY 'Maminirina1018';
+
